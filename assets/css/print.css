@@ -1,0 +1,111 @@
+/* assets/css/print.css */
+
+@media print {
+    /* إخفاء العناصر غير المرغوب فيها */
+    .navbar,
+    .btn,
+    .no-print,
+    footer,
+    .table-actions,
+    form button[type="submit"],
+    a[href]:not(.printable) {
+        display: none !important;
+    }
+
+    /* إعادة تعيين الألوان والخلفيات */
+    body {
+        background-color: white !important;
+        color: black !important;
+        font-family: 'Traditional Arabic', 'Amiri', serif;
+        margin: 0;
+        padding: 0;
+    }
+
+    /* ضبط حجم الخط للطباعة */
+    h1 { font-size: 22pt; }
+    h2 { font-size: 18pt; }
+    h3 { font-size: 16pt; }
+    p, div, span, td, th { font-size: 12pt; }
+
+    /* إظهار روابط URL بعد النص */
+    a[href]:after {
+        content: " (" attr(href) ")";
+        font-size: 10pt;
+        font-weight: normal;
+    }
+
+    /* ضبط هوامش الصفحة */
+    @page {
+        size: A4;
+        margin: 2cm;
+    }
+
+    /* إزالة ظلال البطاقات */
+    .card {
+        box-shadow: none !important;
+        border: 1px solid #000 !important;
+        margin-bottom: 15px;
+        page-break-inside: avoid;
+    }
+
+    /* تنسيق الجداول */
+    table {
+        border-collapse: collapse;
+        width: 100%;
+        margin: 10px 0;
+        page-break-inside: avoid;
+    }
+    th, td {
+        border: 1px solid #000 !important;
+        padding: 6px;
+        text-align: center;
+    }
+    th {
+        background-color: #f0f0f0 !important;
+        font-weight: bold;
+    }
+
+    /* تنسيق الحقول المعروضة */
+    .view-label {
+        font-weight: bold;
+        background-color: #f0f0f0 !important;
+        border: 1px solid #000;
+        border-bottom: none;
+        padding: 5px 10px;
+    }
+    .view-value {
+        border: 1px solid #000;
+        border-top: none;
+        padding: 8px 10px;
+        margin-bottom: 10px;
+    }
+
+    /* منع كسر الصفحات داخل العناصر */
+    tr, img, .card {
+        page-break-inside: avoid;
+    }
+
+    /* تنسيق الصور */
+    img {
+        max-width: 100% !important;
+        max-height: 300px !important;
+        object-fit: contain;
+    }
+
+    /* إضافة عنوان للصفحة المطبوعة */
+    .print-header {
+        display: block !important;
+        text-align: center;
+        margin-bottom: 20px;
+        border-bottom: 2px solid #000;
+        padding-bottom: 10px;
+    }
+
+    /* إخفاء أي خلفيات ملونة */
+    * {
+        background-color: transparent !important;
+        color: #000 !important;
+        box-shadow: none !important;
+        text-shadow: none !important;
+    }
+}
